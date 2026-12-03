@@ -1,0 +1,78 @@
+{
+  "task": "M3FD_refine",
+  "ablation": "dual_wavelet",
+  "model": "plain",
+  "gpu_ids": [
+    0
+  ],
+  "dist": false,
+  "scale": 1,
+  "n_channels": 1,
+  "path": {
+    "root": "./Model",
+    "tensorboard": "./tf-logs/M3FD_refine",
+    "pretrained_netG": "./Model/M3FD_pretrain/models/29_WMamba.pth",
+    "pretrained_netE": null
+  },
+  "datasets": {
+    "train": {
+      "name": "train_dataset",
+      "dataset_type": "vif",
+      "dataroot_A": "./datasets/M3FD_split/train/ir",
+      "dataroot_B": "./datasets/M3FD_split/train/vi",
+      "m3fd_ir": "./datasets/M3FD_split/train/ir",
+      "m3fd_vi": "./datasets/M3FD_split/train/vi",
+      "m3fd_labels": "./datasets/M3FD_split/train/labels",
+      "m3fd_only": true,
+      "crop_size": 128,
+      "resize_size": 128,
+      "dataloader_shuffle": true,
+      "dataloader_num_workers": 4,
+      "dataloader_batch_size": 4
+    }
+  },
+  "netG": {
+    "net_type": "wmamba",
+    "in_chans": 1,
+    "img_range": 1.0,
+    "embed_dim": 192,
+    "init_type": "default"
+  },
+  "train": {
+    "G_lossfn_type": "vif",
+    "G_lossfn_weight": 1.0,
+    "E_decay": 0,
+    "G_optimizer_type": "adam",
+    "G_optimizer_lr": 1e-05,
+    "glare_head_lr": 0.0001,
+    "head_lr": 0.0001,
+    "joint_head_lr": 5e-05,
+    "epoch": 15,
+    "head_epochs": 5,
+    "joint_epochs": 10,
+    "sal_epochs": 0,
+    "glare_epochs": 10,
+    "selection_mode": "fixed_last",
+    "G_optimizer_wd": 0,
+    "G_optimizer_clipgrad": null,
+    "G_optimizer_reuse": true,
+    "G_scheduler_type": "CosineAnnealingLR",
+    "G_scheduler_milestones": [
+      5,
+      10,
+      15
+    ],
+    "G_scheduler_gamma": 0.5,
+    "G_regularizer_orthstep": null,
+    "G_regularizer_clipstep": null,
+    "G_param_strict": true,
+    "E_param_strict": true,
+    "checkpoint_test": 1000,
+    "checkpoint_save": 1,
+    "checkpoint_print": 100,
+    "use_freq_loss": true,
+    "lambda_freq": 0.5,
+    "lambda_vif": 0.1,
+    "manual_seed": 3407
+  }
+}

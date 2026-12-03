@@ -1,0 +1,10 @@
+einops==0.7.0
+numpy==1.23.5
+opencv-python==4.8.1.78
+matplotlib==3.7.5
+tensorboard==2.13.0
+tqdm==4.69.0
+triton==2.0.0
+transformers==4.35.2
+packaging==24.1
+ninja==1.11.1.1
